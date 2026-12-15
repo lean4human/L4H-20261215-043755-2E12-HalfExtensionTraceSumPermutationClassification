@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "q≥4、e≥2，故最小允许域阶为 16。域阶不符时前件为假。即使两组参数给出相同域阶，仍按各自的 q 与 m 计算多项式。",
+      "clause": "universal-finite-field",
+      "conclusion": "同阶有限域同构。域同构逐项保持加法、乘法、自然数次幂和有限和，故与求值映射交换，并保持双射。原文标准有限域上的结论与 Lean 对任意同阶域的后件双向对应。",
+      "definitions": "设 q=2^h、e=2m。满足 Fintype.card K=q^e 的域是特征二的有限域，含唯一的 q 元子域，且对该子域的扩张次数为 e。原文以 F_{q^e} 表示这个同构类。Target 取任意此阶域。",
+      "dependencies": "使用有限域存在性、同阶同构、子域与扩张次数定理，以及 Field、Fintype 和 Fintype.card。",
+      "hypotheses": "h≥2、m≥1、域阶恰为 (2^h)^(2m)。域阶决定特征与子域阶，无需额外假设特征、指定子域嵌入、给基或选有限域的具体构造。",
+      "nonvacuity": "h=2、m=1 的域阶为 16，h=2、m=2 的域阶为 256。两者均有相应有限域，前者不置换，后者是表 1 的正例。",
+      "quantifiers": "外层对 K、K 的域结构、有限类型结构和 h、m 全称量化。三条蕴含前件把后件限于匹配的 h、m、K。固定参数后，求值输入和输出均遍及同一个 K。",
+      "scope_and_credit": "原文第 1 页的 prime power 约定与第 17 页的 F_{q^e} 确定有限域语义。He 第 4.2 节记全域为 L，把 K 用作半次数子域。Lean 名为 K 的类型对应书面证明的 L。 https://arxiv.org/pdf/2606.01037v1#page=17 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "h=0 或 1 使 2 ≤ h 为假，分别排除 q=1、2。q=6 无形如 2^h 的表示，且不在原文的偶有限域阶范围。h 无上界。",
+      "clause": "base-field-parameter",
+      "conclusion": "全部允许的基域阶进入判据。q>4 的允许值从 8 开始，随后包括 16、32 等。",
+      "definitions": "偶素数幂的底素数必为 2，故唯一写成 q=2^h。2 的自然数幂严格递增，所以 q>2 等价于 h≥2，q=4 等价于 h=2。Lean 在后件将 2 ^ h 代入 q 的位置。",
+      "dependencies": "使用有限域阶为素数幂和自然数指数的单调性。q 是 h 的函数，无独立自由参数。",
+      "hypotheses": "原文第 1 页全篇约定 q 是素数幂，第 17 页再限制 q 为偶数且大于二。h≥2 蕴含 q≥4。",
+      "nonvacuity": "h=2 对应表 1 的 q=4，h=3 对应定理 2 排除的 q=8、e=4，h=4 对应定理 2 纳入的 q=16、e=4。",
+      "quantifiers": "h 对所有自然数全称量化。在原文中 q 在所有大于二的偶素数幂上变化。h 与 q 在有效范围内一一对应。",
+      "scope_and_credit": "Fernando–Kousik 第 6.1 题给 q 的范围。He 第 1 节和第 4.1 节明确同一参数化。 https://arxiv.org/pdf/2606.01037v1#page=1 https://arxiv.org/pdf/2606.01037v1#page=17 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=0 被前件排除。m=1 给 e=2，保留在全称范围内，由奇 m 碰撞证明不置换。任意大的正偶 e 都在范围内。",
+      "clause": "extension-degree",
+      "conclusion": "e=4 等价于 m=2，4∣e 等价于 2∣m。后者来自 4∣2m 当且仅当 2m=4k 可消去 2。",
+      "definitions": "m=e/2，e=2m。Lean 的 2 * m 同时是域阶指数和求值中全长迹和的项数。正整数与正自然数的对应保持这些运算。",
+      "dependencies": "使用自然数正性、乘法和整除。所有后续奇偶讨论均在已绑定的 m 上进行。",
+      "hypotheses": "0 < m 等价于 1 ≤ m。正偶次数的最低值为 2。题设允许 m 为奇数或偶数。",
+      "nonvacuity": "m=2、3、4 分别给 e=4、6、8。三个取值都满足前件，覆盖次数四、下一奇半次数和下一偶半次数。",
+      "quantifiers": "对每个 h 和合格域，m 取每个正自然数，对应原题对每个正偶数 e 的要求。",
+      "scope_and_credit": "原文第 6.1 题使用正偶 e。He 第 4 节按奇 m、偶 m 及 m=2 划分证明。 https://arxiv.org/pdf/2606.01037v1#page=17 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=1 时三个位仍为 0、1、2；所有 x 包括零均适用提取恒等式。q^0=1，在书面展开的 n 中可省乘 1。",
+      "clause": "exponent-index",
+      "conclusion": "幂和提取在次数 q−1、2q−2、2q−1 的系数分别为 ts^{q−1}、s+t、1，相应幂和值为 1、1、x，故得到 x+(s+t)+ts^{q−1}=S_1(x)+s^{q^m}+S_{2m}(x)s^{q−1}。Target 直接定义这个求值，n 已由展开式确定。",
+      "definitions": "原题指数的三项是 (q−1)q^0、(q−1)q^{e/2}、1·q^e，分别取位置 0、m、2m。He 用根 u 满足 u^q+u=x，把定义和式的每个 summand 写成 u^{q−1}(u+s)^{q−1}(u+t)，其中 s=S_m(x)，t=S_{2m}(x)。",
+      "dependencies": "使用原文定义式 (1.1)、He 第 1 节幂和提取与第 4.2 节式 (8)。Lean 通过已给出的三项式表达求值。",
+      "hypotheses": "q≥4、m≥1 使三个数位位置严格递增，q−1 与 1 都是合法数位。原文 (1.1) 在特征二使用 u^q−u=u^q+u。",
+      "nonvacuity": "q=4、m=2 给 n=3+3·16+256=307，表 1 按低位到高位记作 3,0,3,0,1。",
+      "quantifiers": "给定 q、m 后，e=2m 和 n 都唯一确定。Lean 的定义对每个 x 给出这个 n 所标记多项式的取值。",
+      "scope_and_credit": "原文第 6.1 题及 He 第 4.1 节针对同一指数。表 1 的次数四记录确定一个参数取值。 https://arxiv.org/pdf/2606.01037v1#page=17 https://arxiv.org/pdf/2606.01037v1#page=20 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "j=0 的空和等于 0。j=1 只取 i=0，幂指数 q^0=1。x=0 时每个指数都为正，和为 0。",
+      "clause": "frobenius-sum",
+      "conclusion": "fkTraceSum 在各长度等于纸面的 S_j(x)，包括只含 x 的长度一和完整迹长度。半长和在全域按同一公式求值，在半次数子域上化为到基域的迹。",
+      "definitions": "Finset.range j 逐一列出 0 到 j−1。项 x ^ (q ^ i) 是先在 ℕ 中算 q^i，再对域元素取该自然数次幂。S_0 是空和，S_1(x)=x。S_{2m}(x) 是从全域到 q 元子域的迹并视为全域元素。",
+      "dependencies": "依赖 Finset.range、有限和、Field 的加法和自然数次幂。对迹的识别使用有限域扩张的 Frobenius 共轭公式。",
+      "hypotheses": "原文第 2 节在固定 q 下给所有 j≥0 的定义。应用到目标时 q=2^h，j 是相应的自然数。",
+      "nonvacuity": "m=1、q=4 时 S_m(x)=x，S_{2m}(x)=x+x^4，体现两个实际使用的长度皆有效。",
+      "quantifiers": "对每个自然数长度 j 和 x∈K 求值。求和索引 i 每次遍历 0≤i<j。目标取 j=1、m、2m。",
+      "scope_and_credit": "Fernando–Kousik 第 2 节在印刷及 PDF 第 3 页给定义。He 第 1 节沿用同一 S_j 与 S_0。 https://arxiv.org/pdf/2606.01037v1#page=3 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=0 时三项均为零；S_m(x)=0 时带半长和的两项为零。x=1 且 m 奇时，S_m(1)=1、S_{2m}(1)=0，前两项在特征二相消。",
+      "clause": "three-term-evaluation",
+      "conclusion": "Lean 三项在加号、最后一项的乘法、指数与括号作用域上逐项等于原题与中英登记式。",
+      "definitions": "三项依次为 S_1(x)、(S_m(x))^{q^m}、S_{2m}(x)·(S_m(x))^{q−1}。在 He 的记号中，s=S_m(x)，s̄=s^{q^m}，t=S_{2m}(x)=s+s̄，因此式 (8) 为 x+s̄+ts^{q−1}。",
+      "dependencies": "使用 迹和条款中的有限求和、域运算和自然数指数。He 的 s̄ 是半扩张 Frobenius。",
+      "hypotheses": "q≥4 推出 q−1≥3，Lean 的自然数减法在这里给普通的正整数 q−1。e=2m 保证最后一项使用全长迹。",
+      "nonvacuity": "奇 m 时 0 和 1 两个不同的输入都映为 0，直接验证合法最小次数 e=2 的负例。He 的式 (8) 将同一碰撞推广至基域上的所有元素。",
+      "quantifiers": "对给定 h、m、K 中的任意 x 计算三项，每一项使用同一个 x。",
+      "scope_and_credit": "原题第 6.1 题的三项式及 He 的式 (8) 确定所审查的函数。 https://arxiv.org/pdf/2606.01037v1#page=17 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "h=2、m=2 同时落入两支，普通析取保留该交集。e=2 和 e=6 处两支皆假，奇 m 碰撞排除。q>4、e≥8 的剩余偶半次数由迹碰撞排除。",
+      "clause": "bijection-and-iff",
+      "conclusion": "充分方向覆盖 q=4、4∣e 及 e=4、h 不模四同余于 3；必要方向要求任一置换必进入至少一支。原题问句经 He 定理 2 得到这个显式充要条件。",
+      "definitions": "原文 PP 指多项式诱导整个有限域上的置换。Function.Bijective 表示这个 K→K 的映射为单射且满射。↔ 两向连接该性质与右侧的析取。",
+      "dependencies": "分类使用 He 定理 2 和第 4.2–4.4 节的全参数论证。有限集合上同域的单射、满射和双射等价，故碰撞足以否定置换。",
+      "hypotheses": "双射判定使用完整域和全部输入，参数范围仍为 q=2^h>2、e=2m>0。",
+      "nonvacuity": "表 1 的 q=4、e=4 是正例。q=8、e=4 是负例，q=16、e=4 是第二支的正例。正负情况均落在实际有限域上。",
+      "quantifiers": "对每个满足前件的 K、h、m 都断言一条充要条件。双射展开为任意两个同值输入相等，且任意输出都有原像。",
+      "scope_and_credit": "Fernando–Kousik 提出分类问句并记录一个正例。He 给出并证明两向判据。 https://arxiv.org/pdf/2606.01037v1#page=17 https://arxiv.org/pdf/2606.01037v1#page=20 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=5 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "本支最小 e 为 4，e=8、12 等继续成立。e=2、6、10 等满足正偶次数要求而不满足整除。h=2、e=4 同时满足第二支。",
+      "clause": "base-four-branch",
+      "conclusion": "q=4 时恰当 m 为偶数才置换。第 4.3 节以 r=T(z)、r²+r=1 得非零输出迹 r²，排除同尺度的伪候选。对另一尺度，附录 A.2 证明两根都给 (E/r)²+E/r=1，排除候选碰撞。",
+      "definitions": "自然数幂的唯一性给 q=4 ⇔ h=2。自然数中的 4∣2m 意味着 2m 为 4 的整数倍，并与正偶 m 完全对应。",
+      "dependencies": "使用 T=Tr_{F_{q^m}/F_q}、z=s²+s、二元迹和第 2 节的标量轨道归约。附录 A.2 的误差计算用于完整范围。",
+      "hypotheses": "在 q=4 的证明中，奇 m 由碰撞排除。偶 m 时零迹纤维双射，并用 q=4 的迹恒等式处理全部非零迹标量轨道。",
+      "nonvacuity": "q=4、e=4、n=307 有表 1 正例。q=4、e=8 的正例由 He 的任意偶 m 证明覆盖。",
+      "quantifiers": "对所有允许的 h、m 考察第一支，只有 q=4 对应的 h=2 能满足其第一项。",
+      "scope_and_credit": "表 1 只给一个正例。本支的全范围来自 He 第 4.2–4.3 节和附录 A.2。 https://arxiv.org/pdf/2606.01037v1#page=20 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=5 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=6 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "h=2、3、4、5 分别给余数 2、3、0、1，依次为正、负、正、正。h=7 再次进入负类。e≠4 时本支等式为假，其余次数由第一支或排除论证决定。",
+      "clause": "degree-four-branch",
+      "conclusion": "c_f=0 当且仅当 s^{2q}=s，配合迹一方程恰在 h≡3 模 4 有解。其余类用 ρ(s)=s/(s+1) 把正规化映射化为阶 q²+1 的范数一群上的 −(q+2) 次幂，且 gcd(q²+1,q+2)=gcd(5,q+2)=1，于是得到双射。",
+      "definitions": "2 * m = 4 等价于 m=2。对非负 h，h % 4 取 0、1、2、3 中唯一的余数，因此 h % 4 ≠ 3 等价于 h 不同余于 3 模 4。第二支包括 h=2。",
+      "dependencies": "使用 He 第 2 节的加性平移商与标量轨道、第 4.4 节式 (13)–(15)、X⁴+X+1 在 F_2 上的不可约性及有限域乘法群的循环性。",
+      "hypotheses": "m=2 时 f(x+λ)=f(x)+λ，λ∈F_q。对 D_q(x)=x+x^q 的商，迹一代表满足 s^{q²}=s+1。商映射 a_f 的迹坐标 c_f=a_f+a_f^{q²} 在正规化前须非零。",
+      "nonvacuity": "q=8、e=4 时可取 X⁴+X+1 的根作迹一商代表，导致零输出迹和碰撞。q=16、e=4 的群阶为 257，与 q+2=18 互素，得到正例。",
+      "quantifiers": "这支适用于所有 h≥2，对固定 m=2 使用 h 的模四余数。",
+      "scope_and_credit": "He 第 4.4 节覆盖次数四的所有允许基域。伴随族第 6.3 题另有判据。 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=6 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=7",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d935c10441ea5339f45acb3f09e5192d3aea68cb350c8a5459d1a0871e479a1b",
+  "repository": "lean4human/L4H-20261215-043755-2E12-HalfExtensionTraceSumPermutationClassification",
+  "reviewer_operation": "site-review-zzJpCyIyTGhflxgGigkmC2pKrseMkvbEVOBr1aS4gdU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定原文的 PDF 为 21 页。首页确认正式题名、作者 Neranga Fernando 与 Bhitali Kousik、arXiv:2606.01037v1 和 2026 年 5 月 31 日。第 1 页规定 q 为素数幂并给出 (1.1)，第 3 页第 2 节定义 S_j 与 S_0，第 17 页第 6 节第 6.1 题给出指数、显示多项式与求全部参数的问句。印刷页码与 PDF 页序一致。第 20 页表 1 用 desirable 记录 q=4、e=4、n=307 的正例。固定 TXT 的相应段落和 PDF 一致。 https://arxiv.org/pdf/2606.01037v1#page=1 https://arxiv.org/pdf/2606.01037v1#page=3 https://arxiv.org/pdf/2606.01037v1#page=17 https://arxiv.org/pdf/2606.01037v1#page=20\n\n冻结坐标的永久题号为 L4H-20261215-043755-2E12-HalfExtensionTraceSumPermutationClassification，管理内部编号为 6b20c4232b3d673d08892e12，修订及已发布修订均为 1。管理仓库地址与审核仓库地址一致。管理发布目录和审核的 README、Target 地址指向同一来源提交 a198f5a21f0772c57d1cc1e634d728b49820b69d，审核状态为 awaiting_review。README 第 1、5、9、13 行分别与管理内容、英文翻译及预览的题名、陈述、来源和假设逐字对应，题名比较时去除 Markdown 标题标记。Target 与管理 leanStatement 解码后的 UTF-8 字节一致，包含末尾换行。重算 SHA-256 为 a469a076d5446d94c91747cfd80f75c3286c7deca5410e6e90d8d14bb9c8f4e5。\n\n管理中英题面逐项保留 h≥2、m≥1、q=2^h、e=2m、全域阶 q^e、n 的三个等式项、S_j 的索引及 S_0=0。两种语言的 S_m 上标、第三项乘法与指数，以及两个并列分支的等号、整除方向、模四排除和支内合取均一致。直接在 K 上求值与纸面标准有限域的置换等价，因为域同构与有限和和幂交换。两支等价式均有两向，固定 x 的三项共享同一参数与同一输入。\n\nHe 固定 PDF 为 14 页。首页确认题名 Trace fibers and exact permutation criteria for exponent families 及作者 Zixuan He。第 5 页第 4.1 节的源题指向第 17 页第 6.1 题。第 4 节定理 2 和第 5–7 页证明与固定 TXT 对应，附录 A.2 位于第 10–11 页。第 13 页参考文献 [1] 回指同一 arXiv v1。两篇的 DOI 以及 He 的 Zenodo 记录号、版本号和发布日期采用保存的书目字段。固定 PDF 正文可独立核对作者、题名、原文 arXiv 号和版次日期，以及后续定理的定位和内容。 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=1 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=5 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=6 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=7 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=10 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=11 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=13\n\n书面分类的定义与指数独立核对如下。取 L=F_{q^{2m}}、H=F_{q^m}，H 是 He 文中的 K。横线为 q^m 次 Frobenius，S=S_m，s=S(x)，t=s+s̄=Tr_{L/F_q}(x)，y=x+x̄=s+s^q，T=Tr_{H/F_q}，tr=Tr_{H/F_2}。从 u^q+u=x 得 u^{q^j}=u+S_j(x)，因而本题三数位给 u^{q−1}(u+s)^{q−1}(u+t)。用第 1 节的幂和递推，可知需要的非零幂和值为 p_{q−1}=p_{2q−2}=1、p_{2q−1}=x，再乘对应系数 ts^{q−1}、s+t、1 得式 (8)。这同时核验 t、s̄ 和 q−1 在目标中的位置，且在 x=0 也成立。 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=2 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=5\n\n第 4.2 节涵盖必排除的次数。m 奇时取 x∈F_q，s=x、t=0，于是 f(x)=0。m 偶时，t=0 上 f=x+s 为线性映射且保零迹。若 x=s，则 x∈H 且 s=T(x)∈F_q，再由 S|_{F_q}=0 得 x=0，故零迹纤维双射。S 的核在 H，等于 T 的核，维数为 m−1，因此像充满相对迹在 F_q 内的维数 m+1 的空间。t=1 时，z=s²+s 恰遍历 H 中 tr(z)=1 的元素。理由是 U²+U=z 在 H 中有根当且仅当 tr(z)=0，在无 H 中根时，两根在二次扩张中由共轭互换且相差 1。于是 z≠0，y=Σ_{i=0}^{h−1}z^{2^i}，T(y)=1，式 (9) 给 f+f̄=y+1+y/z。偶 m 时 T(1)=0，故 T(y/z)=1 将迹一输入送入已填满的零迹纤维。对 q≥8、偶 m≥4，以绝对迹和相对迹的 2q 个对偶特征计数 tr(z)=1、T(Σ_{i=0}^{h−1}z^{2^i−1})=1。主项 q^{m−1}/2，只有二元迹非零乘子时线性和为零，其余项最高次数 q/2−1 为奇数并且最高系数非零。用 Weil 界，平均绝对误差至多 (q/2−2)q^{m/2}，小于主项，因为 q^{m/2−1}≥q。所得点 z 非零并能逐级提升至 s 和 x。 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=5 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=6\n\n第 4.3 节证明 q=4 的正支。偶 m、t=1 时 f(x)=x+z(s+1)+1、f+f̄=z²。r=T(z) 满足 r²+r=1，输出迹 r² 非零。若 f(x′)=λ²f(x)，则 z′=λz。λ=1 时相同的 s 给 x′=x，另一根 s+1 要求 x′=x+z，但 S(x+z)=s+r。λ≠1 时 r 和 λr 都有二元迹一，故 λ=r。写 s′=s+u，则 u∈H、u²+u=r²z。式 (11) 的候选误差为 E=rs+u+W+rT(zu)，W=S(z(s+1))。附录 A.2 由 W⁴+W=z 选 u=rW²+r²W，并以 z_i=z^{4^i} 得 W=r(s+1)+Q，其中 B_0=Σ_{i<j}z_i z_j、U=Σ_{i<j}z_i² z_j、Q=B_0+U。这给 u∈H。将 E/r 作平方加自身，s+r²u 和 r²W 各贡献 u，留下 T(zu)²+T(zu)。对照循环移位，Q⁴+Q=rz²+r²z，B_0∈F_4，T(zQ)=B_0、T(zQ²)=rQ²+r²(r²+B_0+rz)+rU，且 U²+U=1+r²z。代回得 T(zu)=r²+(rB_0)²+rB_0，其二元迹为一。换另一根 u+1 只改变 E/r 一个 1，故两根都给 (E/r)²+E/r=1。这样排除异尺度碰撞，标量齐次性和零迹双射给整个域的双射。奇 m 的排除与偶 m 的证明合在一起给 4∣e。 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=5 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=6 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=10 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=11\n\n第 4.4 节核对 e=4 的完整条件。m=2 时 f(x+λ)=f(x)+λ，D_q 的核为 F_q，陪集内的作用为双射。He 此处用 s=D_q(x)，在迹一商上满足 s^{q²}=s+1。取 b=s^q，则 a_f=(s+1)(b²+s)/(sb)，共轭为 s(b²+s)/((s+1)(b+1))。分母四因子均非零，c_f=a_f+a_f^{q²} 的分子为 (b²+s)(s²+b+1)，两因子 q 共轭，所以 c_f=0 恰在 s^{2q}=s。若两方程同时成立，平方合成给 s⁴=s+1。X⁴+X+1 无 F_2 或 F_4 根，故在 F_2 上不可约，根的 Frobenius 周期为 4。要被 2^{h+1} 次 Frobenius 固定，充要条件是 4∣h+1。该类里 2h≡2 模 4，根也满足 s^{q²}=s+1，故确有碰撞。其余类 c_f≠0，且以 ρ(s)=s/(s+1) 将迹一商代表双射到阶 q²+1 的范数一群去掉 1 的集合，逆为 v/(v+1)。正规化映射 a_f/c_f 经 ρ 变成 a_f/a_f^{q²}=ρ(s)^{−(q+2)}。由 gcd(q²+1,q+2)=gcd(5,q+2) 和 2 模 5 的周期四，此时幂映射双射，固定 1，因而正规化映射、商映射和原函数均双射。 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=2 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=6 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=7\n\n覆盖核对为奇 m 一律失败，偶 m 在 q=4 全部成功，偶 m 在 q>4 且 m≥4 全部失败，m=2 的其余情形恰依 h 的模四余数判定。h=2、m=2 的交集保留。两条管理参考的角色分别为 open-as-of 和 written-proof，前者保留 Fernando–Kousik 的第 6.1 题归功，日期截至 arXiv v1，后者归于 He 定理 2。表 1 的 n=307 在 priorCredit 中明确是一个正例。He 引言还指出较早的 Fernando、Hou 与 Lappano 表格已列此例，此项仅根据 He 固定文本记录。管理端登记的全部目标证明归于 He，特例只用于实例。upstream.lean 的 displayedPolynomial 为 S_{e−1}S_e+S_2^{4^{e−2}}S_{e−1}+S_e²，定理 displayed_bijective_iff 设 e>2、域阶 4^e 并判定 e=3。这与原文第 6.2 题的题号、函数及参数相符，在本次核对中只支持第 6.2 题的证据归属。 https://arxiv.org/pdf/2606.01037v1#page=17 https://arxiv.org/pdf/2606.01037v1#page=20 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=1 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=5 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=13\n\n固定文件 SHA-256 如下。paper.pdf 为 15b0306d11181b8a22f2a2289d28c77f561aebdb7b708ceaf6bbaa001b7f3bfd，paper.txt 为 7f61656c186b292ccecc6e5eb198f0979287f3dddd0eefc69901565feef69712，he-paper.pdf 为 4cac179bb62f0eb8c15983ac50ccee2c9f5ce9bd26d0f0753d0a4e557c066c69，he-paper.txt 为 f4af20e0279d997fd01672a74498d7241ce44c9b3686e0e1b2c3a035c56adf92，upstream.lean 为 a0c121b2a385121b93d5a5695278d5d725f5f9b6fff5379cea289eb2afb025c2。本次为固定来源与目标的静态对应审查。",
+  "source_digest": "a0f0ad0f75b7a199f49865da7bb1d469d4f09f0653b58f858f42caefb71e7f71",
+  "target_id": "proposition"
+}
