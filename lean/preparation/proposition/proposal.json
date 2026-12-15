@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "and $K$ be any field with $q^e$ elements.",
+      "id": "universal-finite-field",
+      "lean_fragment": "∀ (K : Type) [Field K] [Fintype K] (h m : ℕ),\n    2 ≤ h → 0 < m →\n    Fintype.card K = (2 ^ h) ^ (2 * m) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $h\\ge 2$ and $m\\ge 1$ be integers, $q=2^h$",
+      "id": "base-field-parameter",
+      "lean_fragment": "2 ≤ h → 0 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $h\\ge 2$ and $m\\ge 1$ be integers, $q=2^h$, $e=2m$",
+      "id": "extension-degree",
+      "lean_fragment": "2 ≤ h → 0 < m →\n    Fintype.card K = (2 ^ h) ^ (2 * m) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $n=(q-1)q^0+(q-1)q^m+q^e$.",
+      "id": "exponent-index",
+      "lean_fragment": "def fkQuestionSixOne {K : Type} [Field K] (q m : ℕ) (x : K) : K :=\n  fkTraceSum q 1 x + (fkTraceSum q m x) ^ (q ^ m) +\n    fkTraceSum q (2 * m) x * (fkTraceSum q m x) ^ (q - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $S_j(X)=\\sum_{i=0}^{j-1}X^{q^i}$ with $S_0=0$.",
+      "id": "frobenius-sum",
+      "lean_fragment": "def fkTraceSum {K : Type} [Field K] (q j : ℕ) (x : K) : K :=\n  Finset.sum (Finset.range j) (fun i => x ^ (q ^ i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$g_{n,q}=S_1+S_m^{q^m}+S_e S_m^{q-1}$",
+      "id": "three-term-evaluation",
+      "lean_fragment": "def fkQuestionSixOne {K : Type} [Field K] (q m : ℕ) (x : K) : K :=\n  fkTraceSum q 1 x + (fkTraceSum q m x) ^ (q ^ m) +\n    fkTraceSum q (2 * m) x * (fkTraceSum q m x) ^ (q - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is a bijection of $K$ exactly when $(q=4\\ \\land\\ 4\\mid e)$ or $(e=4\\ \\land\\ h\\not\\equiv 3\\pmod 4)$.",
+      "id": "bijection-and-iff",
+      "lean_fragment": "(Function.Bijective (fkQuestionSixOne (K := K) (2 ^ h) m) ↔\n      (h = 2 ∧ 4 ∣ 2 * m) ∨ (2 * m = 4 ∧ h % 4 ≠ 3))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(q=4\\ \\land\\ 4\\mid e)$",
+      "id": "base-four-branch",
+      "lean_fragment": "(h = 2 ∧ 4 ∣ 2 * m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(e=4\\ \\land\\ h\\not\\equiv 3\\pmod 4)$",
+      "id": "degree-four-branch",
+      "lean_fragment": "(2 * m = 4 ∧ h % 4 ≠ 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a198f5a21f0772c57d1cc1e634d728b49820b69d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives the precise trace sums and the exact criterion for bijectivity over every allowed finite field.",
+      "credit": "Neranga Fernando and Bhitali Kousik posed Question 6.1 and listed the positive example in degree four over the field of order four. Zixuan He proved the full classification in Theorem 2.",
+      "motivation": "Fernando and Kousik ask which even finite field orders greater than two and which positive even extension degrees make their half-extension trace-sum polynomial permute the whole extension field.",
+      "statement": "Prove that evaluation of $g_{n,q}=S_1+S_m^{q^m}+S_e S_m^{q-1}$ is a bijection of $K$ exactly when $(q=4\\ \\land\\ 4\\mid e)$ or $(e=4\\ \\land\\ h\\not\\equiv 3\\pmod 4)$.",
+      "title": "Fernando–Kousik Question 6.1 on permutations from half-extension trace sums"
+    },
+    "zh": {
+      "contribution": "冻结命题明确迹和的取法，并写出每个允许有限域上求值映射为双射的充要条件。",
+      "credit": "Neranga Fernando 和 Bhitali Kousik 提出第 6.1 题，并列出四元域的四次扩张上的正例。Zixuan He 在定理 2 中证明完整分类。",
+      "motivation": "Fernando 与 Kousik 问，大于二的偶数阶有限域及其正偶数次扩张中，哪些参数会使半扩张迹和多项式置换整个扩域。",
+      "statement": "证明 $g_{n,q}=S_1+S_m^{q^m}+S_e S_m^{q-1}$ 在 $K$ 上的取值映射为双射，当且仅当 $q=4$ 且 $4\\mid e$，或 $e=4$ 且 $h\\not\\equiv 3\\pmod 4$。",
+      "title": "Fernando–Kousik 问题 6.1 关于半扩张迹和的置换判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-043755-2E12-HalfExtensionTraceSumPermutationClassification",
+  "review_scope": {
+    "boundary_cases": "h=0、1 或 m=0 使 Lean 的相应前件为假。h=2、m=1 是最小参数，e=2 且有 0、1 碰撞。q=4 时 e=4、8 等是正例，e=2、6 等为负例。e=4 时 h=2、3、4、5 覆盖四个余数，只有 h=3 所代表的余数类失败。两支交于 h=2、m=2。q>4 且偶 m≥4 的余项一律失败。",
+    "correspondence": {
+      "conclusion": "原问题要求确定所有产生置换的 q、e。He 第 4 节定理 2 给出精确判据，即 q=4 且 4∣e，或 e=4 且 h 不模四同余于 3。冻结目标断言这个双向条件。 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=5",
+      "correspondence": "README 第 5、13 行和中英管理题面的三项、指数及两个分类分支一致。Target 第 3–8 行实现 S_j 和三项求值。第 11–13 行给任意有限域及参数前件，第 14–15 行给双射与析取的等价。n 由 q、m 唯一确定，其作用在求值的展开式中已落实。",
+      "definitions": "原文式 (1.1) 以有限域上的幂和定义 g_{n,q}，第 2 节给 S_j(X)=Σ_{0≤i<j}X^{q^i} 与 S_0=0。置 m=e/2、q=2^h 后，冻结目标直接取原文三项多项式在 K 上的求值。PP 是整个有限域上的置换。 https://arxiv.org/pdf/2606.01037v1#page=1 https://arxiv.org/pdf/2606.01037v1#page=3 https://arxiv.org/pdf/2606.01037v1#page=17",
+      "hypotheses": "原文约定 q 为素数幂，第 6.1 题要求 q 为大于二的偶数且 e 为正偶数。等价参数域是 h≥2 和 m≥1，q=2^h、e=2m。K 的阶必须等于 q^e。",
+      "reviewer": "site-review-zzJpCyIyTGhflxgGigkmC2pKrseMkvbEVOBr1aS4gdU",
+      "scope": "范围是第 6.1 题的完整分类。原文表 1 记录该题在 (n,e;q)=(307,4;4) 的正例。He 定理 2 是登记中的全范围书面证明。随附 upstream.lean 的声明和定理对应第 6.2 题。 https://arxiv.org/pdf/2606.01037v1#page=17 https://arxiv.org/pdf/2606.01037v1#page=20 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=5",
+      "source_statement": "Neranga Fernando 与 Bhitali Kousik，A further study of polynomial g_{n,q} over finite fields，arXiv:2606.01037v1，第 6 节，印刷及 PDF 第 17 页。原文按数学排版转写为 “Question 6.1. Let \\(q>2\\) be even, \\(e>0\\) be even, and \\(n=(q-1)\\cdot q^0+(q-1)\\cdot q^{e/2}+1\\cdot q^e\\). Then \\(g_{n,q}=S_1+S_{e/2}^{q^{e/2}}+S_e\\cdot S_{e/2}^{q-1}\\). Find conditions on \\(q\\) and \\(e\\) for which \\(g_{n,q}\\) is a PP of \\(\\mathbb F_{q^e}\\).” https://arxiv.org/pdf/2606.01037v1#page=17"
+    },
+    "dependencies": "冻结 Lean 文件导入 Mathlib，以 Field、Fintype、Finset 有限和、自然数运算及 Function.Bijective 声明闭合命题。对应性使用有限域同构及其对求值的保持。书面判据使用 He 第 1–2 节、第 4 节及附录 A.2，包括迹纤维、加性特征和的 Weil 界与范数一群。",
+    "domains": "h、m 是满足下界的自然数，分别参数化 q=2^h 和 e=2m。K 是任意阶为 2^(2hm) 的域，具有唯一的阶 q 子域。求和指标、指数、整除及余数用 ℕ，计算函数值用 K。",
+    "nonvacuity": "每个合格 h、m 均存在阶 q^e 的有限域。原文表 1 给出 (307,4;4)，同时满足两条充分条件。He 定理 2 还给 q=4、e=8 只满足第一支的正例，给 q=16、e=4 只满足第二支的正例，并在 q=8、e=4 排除置换。 https://arxiv.org/pdf/2606.01037v1#page=20 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=5 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf?download=1#page=7",
+    "preparer": "site-publication-a198f5a21f0772c57d1cc1e634d728b49820b69d",
+    "reviewer": "site-review-zzJpCyIyTGhflxgGigkmC2pKrseMkvbEVOBr1aS4gdU",
+    "source_sha256": "a0f0ad0f75b7a199f49865da7bb1d469d4f09f0653b58f858f42caefb71e7f71",
+    "target_digest": "a469a076d5446d94c91747cfd80f75c3286c7deca5410e6e90d8d14bb9c8f4e5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Neranga Fernando",
+      "Bhitali Kousik"
+    ],
+    "locator": "Question 6.1, printed and PDF page 17, full classification question",
+    "path": "README.md",
+    "prior_credit": "Fernando and Kousik pose the question and record the positive case over the degree-four extension of the field of order four in Table 1. Zixuan He proves the full classification in Theorem 2.",
+    "revision": "a198f5a21f0772c57d1cc1e634d728b49820b69d",
+    "sha256": "a0f0ad0f75b7a199f49865da7bb1d469d4f09f0653b58f858f42caefb71e7f71"
+  },
+  "source_digest": "a0f0ad0f75b7a199f49865da7bb1d469d4f09f0653b58f858f42caefb71e7f71",
+  "sources": {
+    "README.md": {
+      "sha256": "a0f0ad0f75b7a199f49865da7bb1d469d4f09f0653b58f858f42caefb71e7f71"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef fkTraceSum {K : Type} [Field K] (q j : ℕ) (x : K) : K :=\n  Finset.sum (Finset.range j) (fun i => x ^ (q ^ i))\n\ndef fkQuestionSixOne {K : Type} [Field K] (q m : ℕ) (x : K) : K :=\n  fkTraceSum q 1 x + (fkTraceSum q m x) ^ (q ^ m) +\n    fkTraceSum q (2 * m) x * (fkTraceSum q m x) ^ (q - 1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [Fintype K] (h m : ℕ),\n    2 ≤ h → 0 < m →\n    Fintype.card K = (2 ^ h) ^ (2 * m) →\n    (Function.Bijective (fkQuestionSixOne (K := K) (2 ^ h) m) ↔\n      (h = 2 ∧ 4 ∣ 2 * m) ∨ (2 * m = 4 ∧ h % 4 ≠ 3))\n",
+    "state": "preparing",
+    "target_digest": "a469a076d5446d94c91747cfd80f75c3286c7deca5410e6e90d8d14bb9c8f4e5"
+  },
+  "target_id": "proposition"
+}
